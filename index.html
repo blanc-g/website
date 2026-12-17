@@ -93,6 +93,39 @@ section.block:last-of-type{padding-bottom:90px}
   section.block:last-of-type{padding-bottom:56px}
   h2.sec{font-size:12px;letter-spacing:.16em;margin-bottom:24px}
 }
+
+
+.more-links{display:block;text-align:left;hyphens:none;-webkit-hyphens:none}
+.paper-links{display:inline-flex;vertical-align:baseline;white-space:nowrap;align-items:baseline;column-gap:1ch}
+.paper-links a,.more-links a{white-space:nowrap}
+.more-links{font-size:12px;line-height:2.5;margin-top:12px}
+@media(max-width:640px){.more-links{font-size:11px;line-height:2.6}}
+@media(max-width:450px){
+ .entry-line:has(.paper-links){text-align:left}
+ .entry-line:has(.summary-link) .link-stop{display:none}
+ .entry-line:has(.summary-link) .paper-links{display:flex}
+}
+@media(max-width:372px){
+  .paper-links{font-size:clamp(11px,calc(4vw - 2px),12.5px);column-gap:.55ch}
+}
+.extension a:first-child{white-space:normal}
+.disclosure{white-space:nowrap;font:inherit;display:inline-block}
+.disclosure button{font:inherit;line-height:inherit;background:none;color:var(--ink);border:0;padding:0;cursor:pointer;text-underline-offset:3px}
+.disclosure button::after{content:' +';color:inherit}
+.disclosure button[aria-expanded=true]::after{content:' −'}
+.disclosure button:hover,.disclosure button:focus-visible{text-decoration:underline;color:var(--coral)}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .23s ease}
+.fold>span{overflow:hidden;min-height:0}
+.fold:not([inert]){grid-template-rows:1fr}
+
+@media(max-width:450px){.disclosure>span{display:none}.disclosure{display:block;text-align:left}.disclosure button{min-height:30px}}
+@media(prefers-reduced-motion:reduce){.fold{transition:none}}
+ .publication{display:block;text-align:left;hyphens:none}
+.publication a.summary-link,.publication .journal{white-space:nowrap}
+.entry-line .disclosure{display:inline-block;text-align:left}
+.entry-line .disclosure>span{display:inline}
+@media(max-width:640px){.publication .journal{white-space:normal}.entry-line .disclosure button{min-height:26px}}
+.summary-slot{white-space:nowrap;display:inline-block}.paper:has(.summary-slot){text-align:left}
 </style>
 </head>
 <body>
@@ -109,17 +142,21 @@ section.block:last-of-type{padding-bottom:90px}
 
 <section class="block">
   <div class="wrap">
-    <h2 class="sec reveal">Working Papers</h2>
+    <h2 id="papers" class="sec reveal">Working Papers</h2>
 
     <ul class="entries">
       <li class="entry reveal">
-        <p class="entry-line"><strong><a href="https://www.guillaumeblanc.com/files/BlancKubo_French.pdf">The Making of France</a></strong> — with <a href="https://www.masahirokubo.com/">Masahiro Kubo</a> · <strong class="tag-new">NEW!</strong> · Conditionally accepted, <strong class="journal"><a href="https://www.aeaweb.org/journals/aer">American Economic Review</a></strong> · <a class="summary-link" href="https://french.guillaumeblanc.com/">Interactive summary</a> · <a href="https://www.guillaumeblanc.com/files/BlancKubo_French.pdf">PDF</a> · <a href="https://www.guillaumeblanc.com/files/BlancKubo_French_appendix.pdf">Online appendix</a></p>
+        <p class="entry-line paper"><strong><a href="https://www.guillaumeblanc.com/files/BlancKubo_French.pdf">The Making of France</a></strong> — with <a href="https://www.masahirokubo.com/">Masahiro Kubo</a> <span class="summary-slot">· <a class="summary-link" href="https://french.guillaumeblanc.com/">Interactive summary</a></span>
+ <span class="publication">Conditionally accepted, <strong class="journal"><a href="https://www.aeaweb.org/journals/aer">American Economic Review</a></strong> <span class="disclosure">· <button type="button" aria-controls="paper-0" aria-expanded="false">More</button></span></span>
+ <span class="fold" id="paper-0" inert><span><span class="more-links"><a href="https://www.guillaumeblanc.com/files/BlancKubo_French_appendix.pdf">Online appendix</a></span></span></span></p>
       </li>
 
       
 
       <li class="entry reveal">
-        <p class="entry-line"><strong><a href="https://www.guillaumeblanc.com/files/BlancWacziarg_migrations.pdf">Malthusian Migrations</a></strong> — with <a href="https://www.anderson.ucla.edu/faculty_pages/romain.wacziarg/">Romain Wacziarg</a> · Reject &amp; resubmit, <strong class="journal"><a href="https://academic.oup.com/qje/">Quarterly Journal of Economics</a></strong> · <a class="summary-link" href="https://migration.guillaumeblanc.com/">Interactive summary</a> · <a href="https://www.guillaumeblanc.com/files/BlancWacziarg_migrations.pdf">PDF</a> · <a href="https://www.guillaumeblanc.com/files/BlancWacziarg_malthusian_appendix.pdf">Online appendix</a> · <a href="https://www.nber.org/papers/w33542">NBER WP #33542</a> · <a href="https://marginalrevolution.com/marginalrevolution/2025/01/thursday-assorted-links-487.html">Marginal Revolution</a> · <a href="https://anderson-review.ucla.edu/big-families-and-overall-population-growth-lead-people-to-emigrate/">UCLA Anderson Review</a></p>
+        <p class="entry-line paper"><strong><a href="https://www.guillaumeblanc.com/files/BlancWacziarg_migrations.pdf">Malthusian Migrations</a></strong> — with <a href="https://www.anderson.ucla.edu/faculty_pages/romain.wacziarg/">Romain Wacziarg</a> <span class="summary-slot">· <a class="summary-link" href="https://migration.guillaumeblanc.com/">Interactive summary</a></span>
+ <span class="publication">Reject &amp; resubmit, <strong class="journal"><a href="https://academic.oup.com/qje/">Quarterly Journal of Economics</a></strong> <span class="disclosure">· <button type="button" aria-controls="paper-1" aria-expanded="false">More</button></span></span>
+ <span class="fold" id="paper-1" inert><span><span class="more-links"><a href="https://www.guillaumeblanc.com/files/BlancWacziarg_malthusian_appendix.pdf">Online appendix</a> · <a href="https://www.nber.org/papers/w33542">NBER WP #33542</a> · <a href="https://marginalrevolution.com/marginalrevolution/2025/01/thursday-assorted-links-487.html">Marginal Revolution</a> · <a href="https://anderson-review.ucla.edu/big-families-and-overall-population-growth-lead-people-to-emigrate/">UCLA Anderson Review</a></span></span></span></p>
       </li>
     </ul>
   </div>
@@ -127,17 +164,21 @@ section.block:last-of-type{padding-bottom:90px}
 
 <section class="block">
   <div class="wrap">
-    <h2 class="sec reveal">Publications</h2>
+    <h2 id="publications" class="sec reveal">Publications</h2>
 
     <ul class="entries">
       
 
       <li class="entry reveal">
-        <p class="entry-line"><strong><a href="https://www.guillaumeblanc.com/files/Blanc_secularization.pdf">The Cultural Origins of the Demographic Transition in France</a></strong> — <strong class="tag-new">NEW!</strong> · Forthcoming, <strong class="journal"><a href="https://doi.org/10.1093/ej/ueag140">Economic Journal</a></strong> · <a class="summary-link" href="https://fertility.guillaumeblanc.com/">Interactive summary</a> · <a href="https://www.guillaumeblanc.com/files/Blanc_secularization.pdf">PDF</a> · <a href="https://www.guillaumeblanc.com/files/Blanc_secularization_appendix.pdf">Online appendix</a> · <a href="https://doi.org/10.5281/zenodo.23574166">Dataset and replication</a> · <a href="https://www.theguardian.com/commentisfree/2021/dec/05/why-was-france-the-first-to-have-kids-secularisation">The Guardian</a> · <a href="https://www.lepoint.fr/phebe/phebe-le-mystere-le-plus-important-de-l-histoire-francaise-20-05-2022-2476461_3590.php">Le Point</a> · <a href="https://www.elmundo.es/la-lectura/2022/06/23/62b07b3afdddffd3b48b4579.html">El Mundo</a> · <a href="https://marginalrevolution.com/marginalrevolution/2021/12/the-cultural-origins-of-the-demographic-transition-in-france.html">Marginal Revolution</a> · <a href="https://bigthink.com/the-past/secularization-population-decline-france/">Big Think</a> · <a href="https://www.theatlantic.com/family/archive/2024/09/fertility-rate-culture-economics-children/680030/">The Atlantic</a> · <a href="https://www.nytimes.com/2023/03/03/opinion/disney-world.html">New York Times</a> · <a href="https://www.worksinprogress.news/p/570-million-frenchmen">Works in Progress</a> · <a href="https://www.youtube.com/watch?v=CqH3n9msWY0">DirtyBiology</a> · <a href="https://peterfrankopan.substack.com/p/france-fertility-and-the-future-that">Peter Frankopan</a></p>
+        <p class="entry-line paper"><strong><a href="https://www.guillaumeblanc.com/files/Blanc_secularization.pdf">The Cultural Origins of the Demographic Transition in France</a></strong> <span class="summary-slot">· <a class="summary-link" href="https://fertility.guillaumeblanc.com/">Interactive summary</a></span>
+ <span class="publication">Forthcoming, <strong class="journal"><a href="https://doi.org/10.1093/ej/ueag140">Economic Journal</a></strong> <span class="disclosure">· <button type="button" aria-controls="paper-2" aria-expanded="false">More</button></span></span>
+ <span class="fold" id="paper-2" inert><span><span class="more-links"><a href="https://www.guillaumeblanc.com/files/Blanc_secularization_appendix.pdf">Online appendix</a> · <a href="https://doi.org/10.5281/zenodo.23574166">Dataset and replication</a> · <a href="https://www.theguardian.com/commentisfree/2021/dec/05/why-was-france-the-first-to-have-kids-secularisation">The Guardian</a> · <a href="https://www.lepoint.fr/phebe/phebe-le-mystere-le-plus-important-de-l-histoire-francaise-20-05-2022-2476461_3590.php">Le Point</a> · <a href="https://www.elmundo.es/la-lectura/2022/06/23/62b07b3afdddffd3b48b4579.html">El Mundo</a> · <a href="https://marginalrevolution.com/marginalrevolution/2021/12/the-cultural-origins-of-the-demographic-transition-in-france.html">Marginal Revolution</a> · <a href="https://bigthink.com/the-past/secularization-population-decline-france/">Big Think</a> · <a href="https://www.theatlantic.com/family/archive/2024/09/fertility-rate-culture-economics-children/680030/">The Atlantic</a> · <a href="https://www.nytimes.com/2023/03/03/opinion/disney-world.html">New York Times</a> · <a href="https://www.worksinprogress.news/p/570-million-frenchmen">Works in Progress</a> · <a href="https://www.youtube.com/watch?v=CqH3n9msWY0">DirtyBiology</a> · <a href="https://peterfrankopan.substack.com/p/france-fertility-and-the-future-that">Peter Frankopan</a></span></span></span></p>
       </li>
 
       <li class="entry reveal">
-        <p class="entry-line"><strong><a href="https://www.guillaumeblanc.com/files/BlancWacziarg2020.pdf">Change and Persistence in the Age of Modernization</a></strong> — with <a href="https://www.anderson.ucla.edu/faculty_pages/romain.wacziarg/">Romain Wacziarg</a> · <strong class="journal"><a href="https://doi.org/10.1016/j.eeh.2020.101352">Explorations in Economic History</a></strong>, Vol. 78, October 2020 · <a href="https://www.guillaumeblanc.com/files/BlancWacziarg2020.pdf">PDF</a> · <a href="files/2020_anxure_appendix.pdf">Online appendix</a> · <a href="https://doi.org/10.3886/E120145V1">Dataset and replication</a> · <a href="https://www.sciencedirect.com/journal/explorations-in-economic-history/about/awards#larry-neal-prize-2021-for-best-article-in-explorations-in-economic-history">Awarded Larry Neal Prize</a></p>
+        <p class="entry-line paper"><strong><a href="https://www.guillaumeblanc.com/files/BlancWacziarg2020.pdf">Change and Persistence in the Age of Modernization</a></strong> — with <a href="https://www.anderson.ucla.edu/faculty_pages/romain.wacziarg/">Romain Wacziarg</a>
+ <span class="publication"><strong class="journal"><a href="https://doi.org/10.1016/j.eeh.2020.101352">Explorations in Economic History</a></strong>, Vol. 78, October 2020 <span class="disclosure">· <button type="button" aria-controls="paper-3" aria-expanded="false">More</button></span></span>
+ <span class="fold" id="paper-3" inert><span><span class="more-links"><a href="files/2020_anxure_appendix.pdf">Online appendix</a> · <a href="https://doi.org/10.3886/E120145V1">Dataset and replication</a> · <a href="https://www.sciencedirect.com/journal/explorations-in-economic-history/about/awards#larry-neal-prize-2021-for-best-article-in-explorations-in-economic-history">Awarded Larry Neal Prize</a></span></span></span></p>
       </li>
     </ul>
   </div>
@@ -157,7 +198,7 @@ section.block:last-of-type{padding-bottom:90px}
       </li>
 
       <li class="entry reveal">
-        <p class="entry-line"><strong>Genealogies</strong> — with <a href="https://nicolabarban.com/">Nicola Barban</a>, <a href="https://thomasbaudin.fr/">Thomas Baudin</a>, <a href="https://www.mjdcurtis.com/">Matthew Curtis</a>, <a href="https://www.enguehard.tf/">Joseph Enguehard</a>, <a href="https://sites.google.com/site/gobbipaula/">Paula Gobbi</a>, <a href="https://www.simonemoriconi.org/home">Simone Moriconi</a>, and <a href="https://sites.google.com/site/stelter2016/">Robert Stelter</a> · Extends <a href="https://www.guillaumeblanc.com/files/Blanc_crowdsourced.pdf">Demographic Transitions, Rural Flight, and Intergenerational Persistence</a> · <a href="https://crowdsourced.guillaumeblanc.com/">Dataset</a></p>
+        <p class="entry-line"><strong>Genealogies</strong> — with <a href="https://nicolabarban.com/">Nicola Barban</a>, <a href="https://thomasbaudin.fr/">Thomas Baudin</a>, <a href="https://www.mjdcurtis.com/">Matthew Curtis</a>, <a href="https://www.enguehard.tf/">Joseph Enguehard</a>, <a href="https://sites.google.com/site/gobbipaula/">Paula Gobbi</a>, <a href="https://www.simonemoriconi.org/home">Simone Moriconi</a>, and <a href="https://sites.google.com/site/stelter2016/">Robert Stelter</a> <span class="disclosure"><span aria-hidden="true">· </span><button type="button" aria-expanded="false" aria-controls="extra-related">More</button></span><span class="fold" id="extra-related" inert><span><span class="more-links extension">Extends <a href="https://www.guillaumeblanc.com/files/Blanc_crowdsourced.pdf">Demographic Transitions, Rural Flight, and Intergenerational Persistence</a> (<a href="https://crowdsourced.guillaumeblanc.com/">Dataset</a>)</span></span></span></p>
       </li>
     </ul>
   </div>
@@ -179,6 +220,16 @@ section.block:last-of-type{padding-bottom:90px}
   </div>
 </section>
 
+
+<script>
+document.querySelectorAll('.disclosure button').forEach(button=>{
+ const box=document.getElementById(button.getAttribute('aria-controls'));
+ button.addEventListener('click',()=>{
+  box.inert=!box.inert;
+  button.setAttribute('aria-expanded',String(!box.inert));
+ });
+});
+</script>
 
   <!-- Start of StatCounter Code -->
   <script type="text/javascript">
